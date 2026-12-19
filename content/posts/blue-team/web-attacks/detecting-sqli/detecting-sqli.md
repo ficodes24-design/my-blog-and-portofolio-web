@@ -1,5 +1,5 @@
 +++
-date = '2026-11-30T17:04:59+07:00'
+date = '2026-12-7T17:04:59+07:00'
 draft = false
 title = 'Detecting SQL Injection Attacks on website'
 categories = ["Blue-Team"]

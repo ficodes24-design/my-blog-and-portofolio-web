@@ -1,5 +1,5 @@
 +++
-date = '2026-13-7T17:03:43+07:00'
+date = '2026-16-8T17:07:40+07:00'
 draft = false
 title = 'Detecting IDOR Attack in web application'
 categories = ["Blue-Team"]
