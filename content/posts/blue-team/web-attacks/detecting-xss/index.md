@@ -1,5 +1,5 @@
 +++
-date = '2026-14-8T17:04:59+07:00'
+date = '2026-12-8T17:04:59+07:00'
 draft = false
 title = 'Detecting XSS (Cross Site Scripting)'
 categories = ["Blue-Team"]
