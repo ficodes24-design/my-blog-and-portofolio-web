@@ -3,6 +3,7 @@
 date: '2026-04-30T19:13:16+07:00'
 draft: false
 title: 'How I Built This Static Site'
+categories: ["Hugo"]
 tags: ["hugo", "webdev"]
 summary: "A deep dive into why i chose hugo over WordPress or others for my portofolio"
 ---
@@ -235,8 +236,9 @@ Static websites are free to host. use **GitHub Pages** or **Netlify**.
 
 - **Netlify**: Just connect your GitHub repo. It will run the **hugo** command every time you "git push" and your site will be updated in seconds.
 
+
 ### Summary: Why this is "Cool"
 - **No Database**: Your site can't be hacked via SQL injection.
 - **Instant Speed**: Because there is no processing on the server, your pages load in miliseconds.
 - **Markdown**: You own your content. it's just text files. if you want to leave Hugo in 10 years, you just take your .md files with you.
-- ***Thanks :)***
+***Thanks :)***

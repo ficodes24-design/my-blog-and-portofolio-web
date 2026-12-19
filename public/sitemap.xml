@@ -2,10 +2,55 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/porjects/cool-projects/</loc>
-    <lastmod>2026-04-30T19:13:43+07:00</lastmod>
+    <loc>http://localhost:1313/categories/blue-team/</loc>
+    <lastmod>2026-11-30T17:04:59+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/categories/</loc>
+    <lastmod>2026-11-30T17:04:59+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/defender/</loc>
+    <lastmod>2026-11-30T17:04:59+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/blue-team/web-attacks/detecting-sqli/detecting-sqli/</loc>
+    <lastmod>2026-11-30T17:04:59+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/email/</loc>
+    <lastmod>2026-11-30T17:04:59+07:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/</loc>
+    <lastmod>2026-11-30T17:04:59+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/blue-team/email-phish/</loc>
+    <lastmod>2026-11-30T17:04:59+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/phishing/</loc>
+    <lastmod>2026-11-30T17:04:59+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/</loc>
+    <lastmod>2026-11-30T17:04:59+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/</loc>
+    <lastmod>2026-11-30T17:04:59+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/blue-team/web-attacks/webapp/</loc>
+    <lastmod>2026-11-30T17:04:59+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/website/</loc>
+    <lastmod>2026-11-30T17:04:59+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/bandit/</loc>
+    <lastmod>2026-05-11T21:56:21+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/overthewire/bandit/bandit_0_to_1/</loc>
+    <lastmod>2026-05-11T21:56:21+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/categories/overthewire/</loc>
+    <lastmod>2026-05-11T21:56:21+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/overthewire/</loc>
+    <lastmod>2026-05-11T21:56:21+07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/porjects/cool-projects/</loc>
     <lastmod>2026-04-30T19:13:43+07:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/porjects/</loc>
@@ -14,13 +59,10 @@
     <loc>http://localhost:1313/posts/my-first-post/</loc>
     <lastmod>2026-04-30T19:13:16+07:00</lastmod>
   </url><url>
+    <loc>http://localhost:1313/categories/hugo/</loc>
+    <lastmod>2026-04-30T19:13:16+07:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/tags/hugo/</loc>
-    <lastmod>2026-04-30T19:13:16+07:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/posts/</loc>
-    <lastmod>2026-04-30T19:13:16+07:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/</loc>
     <lastmod>2026-04-30T19:13:16+07:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/webdev/</loc>
@@ -29,8 +71,14 @@
     <loc>http://localhost:1313/posts/hello-world/</loc>
     <lastmod>2026-04-30T11:27:52+07:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/</loc>
+    <loc>http://localhost:1313/tags/attack/</loc>
+  </url><url>
+    <loc>http://localhost:1313/categories/blueteam/</loc>
+  </url><url>
+    <loc>http://localhost:1313/tags/github/</loc>
   </url><url>
     <loc>http://localhost:1313/search/</loc>
+  </url><url>
+    <loc>http://localhost:1313/categories/static-web/</loc>
   </url>
 </urlset>

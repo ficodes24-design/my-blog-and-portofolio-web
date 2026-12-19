@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Blue-Team on Ficode&#39;s Blog</title>
+    <link>http://localhost:1313/categories/blue-team/</link>
+    <description>Recent content in Blue-Team on Ficode&#39;s Blog</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 30 Nov 2026 17:04:59 +0700</lastBuildDate>
+    <atom:link href="http://localhost:1313/categories/blue-team/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Detecting SQL Injection Attacks on website</title>
+      <link>http://localhost:1313/posts/blue-team/web-attacks/detecting-sqli/detecting-sqli/</link>
+      <pubDate>Mon, 30 Nov 2026 17:04:59 +0700</pubDate>
+      <guid>http://localhost:1313/posts/blue-team/web-attacks/detecting-sqli/detecting-sqli/</guid>
+      <description>Understanding how SQL Injection attacks looks like ato able to detect it</description>
+    </item>
+    <item>
+      <title>Guides to Determine if Email is a phishing attempt</title>
+      <link>http://localhost:1313/posts/blue-team/email-phish/</link>
+      <pubDate>Mon, 30 Nov 2026 17:04:59 +0700</pubDate>
+      <guid>http://localhost:1313/posts/blue-team/email-phish/</guid>
+      <description>A deep dive analysis of a malicious phishing attempts</description>
+    </item>
+    <item>
+      <title>Understanding Web application</title>
+      <link>http://localhost:1313/posts/blue-team/web-attacks/webapp/</link>
+      <pubDate>Mon, 30 Nov 2026 17:04:59 +0700</pubDate>
+      <guid>http://localhost:1313/posts/blue-team/web-attacks/webapp/</guid>
+      <description>Understanding the request and response header of web application</description>
+    </item>
+  </channel>
+</rss>

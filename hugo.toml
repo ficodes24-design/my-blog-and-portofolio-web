@@ -1,6 +1,6 @@
-baseURL = 'https://ficodes24-design.github.io'
+baseURL = 'http://localhost:1313/'
 locale = 'en-us'
-title = 'My Creative Dev Blog'
+title = "Ficode's Blog"
 theme = 'PaperMod'
 
 [params]
@@ -23,9 +23,10 @@ theme = 'PaperMod'
     enabled = true #set to true if you want a social profile home page
     title = " Hi, I'm MDB"
     subtitle = "Developer | Creator | Digital Garderner"
-    imageUrl = "https://github.com/github.png"
+    imageUrl = "/image/profile_pict.jpg"
     imageWidth = 120
     imageHeight = 120
+    backgroundColor = "blue"
     [[params.profileMode.buttons]]
         name = "View Projects"
         url = "projects"
@@ -58,4 +59,9 @@ theme = 'PaperMod'
 [[menu.main]]
     name = "Tags"
     url = "tags"
+    weight = 40
+
+[[menu.main]]
+    name = "Categories"
+    url = "categories"
     weight = 40

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Phishing on Ficode&#39;s Blog</title>
+    <link>http://localhost:1313/tags/phishing/</link>
+    <description>Recent content in Phishing on Ficode&#39;s Blog</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 30 Nov 2026 17:04:59 +0700</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/phishing/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Guides to Determine if Email is a phishing attempt</title>
+      <link>http://localhost:1313/posts/blue-team/email-phish/</link>
+      <pubDate>Mon, 30 Nov 2026 17:04:59 +0700</pubDate>
+      <guid>http://localhost:1313/posts/blue-team/email-phish/</guid>
+      <description>A deep dive analysis of a malicious phishing attempts</description>
+    </item>
+  </channel>
+</rss>

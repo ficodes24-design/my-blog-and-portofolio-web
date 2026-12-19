@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Guides to Determine if Email is a phishing attempt | Ficode&#39;s Blog</title>
+<meta name="keywords" content="email, phishing, defender">
+<meta name="description" content="A deep dive analysis of a malicious phishing attempts">
+<meta name="author" content="MDB">
+<link rel="canonical" href="http://localhost:1313/posts/blue-team/email-phish/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.34d91883bcea6e759c2d3a842c5975efd544bfec7ea2927692a4497df4c731c0.css" integrity="sha256-NNkYg7zqbnWcLTqELFl179VEv&#43;x&#43;opJ2kqRJffTHMcA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/blue-team/email-phish/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="http://localhost:1313/posts/blue-team/email-phish/">
+  <meta property="og:site_name" content="Ficode&#39;s Blog">
+  <meta property="og:title" content="Guides to Determine if Email is a phishing attempt">
+  <meta property="og:description" content="A deep dive analysis of a malicious phishing attempts">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-11-30T17:04:59+07:00">
+    <meta property="article:modified_time" content="2026-11-30T17:04:59+07:00">
+    <meta property="article:tag" content="Email">
+    <meta property="article:tag" content="Phishing">
+    <meta property="article:tag" content="Defender">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Guides to Determine if Email is a phishing attempt">
+  <meta name="twitter:description" content="A deep dive analysis of a malicious phishing attempts">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "\"Posts\"",
+      "item": "\"http://localhost:1313/posts/\""
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "\"Guides to Determine if Email is a phishing attempt\"",
+      "item": "\"http://localhost:1313/posts/blue-team/email-phish/\""
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "\"Guides to Determine if Email is a phishing attempt\"",
+  "name": "\"Guides to Determine if Email is a phishing attempt\"",
+  "description": "\"A deep dive analysis of a malicious phishing attempts\"",
+  "keywords": [
+    "\"email\"", "\"phishing\"", "\"defender\""
+  ],
+  "articleBody": "\"\\nIn cybersecurity email phishing is categorize as the third stage of attacking cycle, which is “Delivery”. here are objectives that you must know before doing your email analysis:\\nObjectives: Understanding email Spoofing techniques Understanding email Parameters Understanding email Headers Analysis TOOLS to use Static Analysis Dynamic Analysis Additional techniques Understanding spoofing techniques Spoofing is a techniques of impersonation, in email attackers usually use a certain email to make them believable. Example of spoofing is using the company employees name or using the target company domain base to lure the victim into clicking and there are more which will be covered in this writings.\\nProtocols several protocols have been created to prevent the email spoofing techniques, the SPF,DKIM, and DMARC can be used to determined whether the sender’s address is real or fake. some programs can check emails automatically. However, the use of these protocols is not mandatory or can cause problems in some cases.\\nSender Policy Framework (SPF) DomainKey Identified Email (DKIM) Tool MXtoolbox : can be use to obtained SPF,DKIM,DMRAC,MX records, you just need to visit https://mxtoolbox.com/SuperTool.aspx and it will like this: WHOIS records : can be used to check whether the SMTP IP address of the company is legit or not, this is for big institution who have their own mail server and SMTP address. Worth Noticing : Althought some hackers doesn’t use spoofing technique, they might hack corporate/personal email address to taraget the main individual in the company. such as admin\\nEmail Parameters Many Parameters are needed to analyze phishing attack. The following parameters can give us an idea of the size of the attack and the target audience if we perform a search on the mail gateway\\nSender address: info@gmail.com SMTP IP address: 192.111.0.12 domain base: @gmail.com Subject: sender address and SMTP address might constantly changing Note in addition to the email numbers, it is necessary to know the recipient addresses and time information in the search results. if the same email are forwarded to the same users, their email address might have somehow be leaked and shared on site such as the pasteBin.\\nAttacker can find email using tools like The Harvester in kali linux, posting email address on websites could provide a potential attack vector for attackers, so it is recommended that such information is not explicitly shared.\\nif the email are sent out of office hours, the attacker might be from another time zone. By gathering this sort of informations, you can begin to figure out the nature of the attack.\\nHeaders section of emails containing sender,recipient,date as well as return-path and reply-to and Recieved\\nwhat does email Headers do? Allows you to identify sender and recipient on gmail usually from containing sender email address and to containing the target email address.\\nSpam Blocker It is possible to detect spam emails using header analysis and various other methods. This prevents user from receiving SPAM emails\\nAllows you to tracks and email routes it is important to track the route of an email address to see if it came from the correct address. If we see a lookalike legitimate address such as info@company.io it cannot be sure if it came from the domain of company.io or from the fake server that imitates the same name. We can use the header information to answer the question.\\nImportant Fields of Email Headers From: The Sender To : The Target Date : The timestamp showing when the email was sent. so if an email was sent on 16 November 2021 14:57:32 it will arrive 16 November 2021 16:57:32 Subject : The title or the topic of the email Return-Path : Known as Reply-to, when you reply to an email, the reply is sent to the address specified in the Return-Field Domain Key and DKIM : Domain Key and DomaineKey Identified Email (DKIM) are email signatures that help email service providers identify and authenticate your emails, similar to SPF signatures. Message-ID : Message-ID is a unique combination of letters and numbers that identifies each emails. One email for one Message-ID. MIME-Version : Multipurpose Internet Mail Extension (MIME) is an internet coding standard, it convert any email attachment such as image,videos into text so that it can be sent as an email via SMTP (Simple Mail Transfer Protocol), Recieved : The Received Sections Lists each email server that an email has passed through before arriving at the recipient’s inbox. It’s listed in reverse chronological order, the email server at the top is the last servers an email passed through, while the bottom is where the email originated X-Spam Status : X-Spam status shows you the spam score of an email message. First, it highlight if a message is a spam, it then shows the score of the email and the spam treshold for the email. An email can either meet or exceed an Inbox’s spam treshold, if it’s too spammy and exceed the spam treshold, it’s automatically classified as a spam and sent to the spam folders. How to acess Email Header Viewing Email Address varies across different OS, but the most common thing is to use your OS built in email app such as Outlook on windows and Mail on MacOs.\\nIf you use Gmail on website\\nOpen the suspected Email *Click on the 3 dots on the right corner *Download the email to your desktop Open the email in your local email app MacOS On MacOs Mail go to view on the top MacOs go to message click on All Headers Windows on Outlook File –\\u003e Info –\\u003e Properties –\\u003e Internet Headers Linux/kali/MacOs Terminal (fast way) grep -iE \\\"^(From:|Return-Path:|Reply-To:|Received:|Authentication-Results:|X-Originating-IP:)\\\" suspicious.eml Other online tools (fast way) MxToolbox Email Headers analyzer or Google Admin Toolbox MessageHeader we can use Mxtoolbox.com to analyze if the mail server is legitimate relative to the domain used by the sender for example if “gmail.com” uses only “Google.llc” mail server on mxtoolbox while you see a private sketchy address like “101.99.94.1” then that email is malicious. are “from” and “return-path”/“reply-to” the same? the answer is yes, they should be the same otherwise it could be malicious depending on the email sent. we can know that if the email attaches some sketchy link or file, or asking for money, it is most likely malicious.\\nStatic Analysis technique Static analysis in email phishing is the process of inspecting a suspicious email, its headers, embedded links, and attachments without opening links in a normal browser or executing any attached files. there are multiple ways to do static analysis but the most commons techniques are:\\n1. HTML link trick Attackers can use html to hide malicious emails\\nas you can see from the image above we can see that when we hover to the link, it reveals different link.\\n2. Virus-Total scan if we search for URL in virus total and found out that the web address is safe, we have to look at the date when it is last analyze.\\nas seen in the image above,the red arrows showed that the date last analysis was 9 month ago, so we always have to check and do an analysis again by clicking on the blue arrowed button, attacker might check virus total for when the web address is still clean to prepare and turn it into a malicious web address to lure the victim.\\n3. Cisco Talos Intelligence Cisco talos Intelligence has search section where we can learn the IP address reputation. By looking at the SMTP address of the email in talos, we can see the reputation of the IP address and see if it is not blacklisted, or poor in score, if one of those condition met, we can assume that the server used by the attacker is either malicious or compromised.\\nSimilarly, you can check SMTP server on VirusTotal or AbusedIPDB to find out if IP address has been involved in malicious activities in the past.\\nDynamic Analysis Dynamic Analysis is checking malicious link or files by running them inside a sandbox environments machine and the changes inside that machine need to be examined to see if they are harmful or not. because running them inside a personal computer can be disastrous.\\n1. for safe checking you can use online browser such as browserling to quickly check the web addresses in the email. This will prevent zero-day attack if the link attach to the email contain malicious file. But the downside is you will not know what the malware do if the malicious file is downloaded from browserling, then you will not be able to run it. And we need to know what the malware does in order to understand them for the need of thorough dynamic analysis.\\n2. the importance of changing email addresses when visiting a site when visiting a link from email, you should check if there is any important information in the URL. for example if the website contains user email address, and the attacker knows that those email are valid, they then will use those email address to do more sophisticated social engineering in the later attacks, therefore is important to change information such as your email address before visiting link from your email.\\n3. Sandbox envrionments There are a lot of sandbox environments out there, but the most commonly used are:\\nVMRay JoeSandbox AnyRun Hybrid Analysis(Falcon Sandbox) Malware can wait a certain amount of time to make detection more difficult. You have to wait for the malware to take action before you decide the file being scan is malicious or not. Also the Attacker don’t need link or files to send malicious, the attacker can use image to hide malware to avoid detection by analysis tools.\\nAdditionals Techniques In addition to the phishing attack techniques above, Attacker could use normal legitimate website some of these includes:\\nUsing services that offer cloud storage services such as google or microsoft The attacker attempts to trick the users into clicking on google/microsoft drive links that appear to be harmless to trick the user into downloading malicious files. Using services that allows the creation of free subdomains, such as Microsoft,WordPress,Wix,Blogspot Attackers try to deceive security products and analysts by creating free subdomain from these services. Since whois information cannot be searched using subdomain,, analyst can be tricks into believing that these addresses have been taken in the past and belongs to institution such as Microsoft,WordPress, and others. From Applications Various services allows free-form creation, and attackers benefits from this, rather than creating a phishing site themselves. As the domain is usually harmless, it can be forwarded to the user without triggering anti-virus Software. Google form is an example of such a service. As the whois information shows that the domain is Google, the attackers can misslead analysts \"",
+  "wordCount" : "1784",
+  "inLanguage": "\"en\"",
+  "datePublished": "\"2026-11-30T17:04:59+07:00\"",
+  "dateModified": "\"2026-11-30T17:04:59+07:00\"",
+  "author":{
+    "@type": "Person",
+    "name": "\"MDB\""
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "\"http://localhost:1313/posts/blue-team/email-phish/\""
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "\"Ficode's Blog\"",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "\"http://localhost:1313/favicon.ico\""
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="Ficode&#39;s Blog (Alt + H)">Ficode&#39;s Blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/projects" title="Projects">
+                    <span>Projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/categories" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/tags" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Guides to Determine if Email is a phishing attempt
+    </h1>
+    <div class="post-meta"><span title='2026-11-30 17:04:59 +0700 WIB'>November 30, 2026</span>&nbsp;·&nbsp;<span>9 min</span>&nbsp;·&nbsp;<span>MDB</span><p style="font-size: 0.8rem; opacity: 0.6; margin-top: 2em;">
+    Brought to life on December 7, 2026 using <a href="https://gohugo.io">Hugo</a>.
+</p>
+</div>
+  </header> 
+  <div class="post-content md-content"><p><img alt="Email Phishing" loading="lazy" src="/posts/blue-team/email-phish/phish.png"></p>
+<p>In cybersecurity email phishing is categorize as the <strong>third stage</strong> of attacking cycle, which is &ldquo;Delivery&rdquo;. here are objectives that you must know before doing your email analysis:</p>
+<h3 id="objectives">Objectives:<a hidden class="anchor" aria-hidden="true" href="#objectives">#</a></h3>
+<ul>
+<li>Understanding email <strong>Spoofing</strong> techniques</li>
+<li>Understanding email <strong>Parameters</strong></li>
+<li>Understanding email <strong>Headers</strong> Analysis</li>
+<li><strong>TOOLS</strong> to use</li>
+<li><strong>Static</strong> Analysis</li>
+<li><strong>Dynamic</strong> Analysis</li>
+<li><strong>Additional</strong> techniques</li>
+</ul>
+<h2 id="understanding-spoofing-techniques">Understanding spoofing techniques<a hidden class="anchor" aria-hidden="true" href="#understanding-spoofing-techniques">#</a></h2>
+<p>Spoofing is a techniques of impersonation, in email attackers usually use a certain email to make them believable. Example of <strong>spoofing</strong> is using the company employees name or using the target company domain base to lure the victim into clicking and there are more which will be covered in this writings.</p>
+<h3 id="protocols">Protocols<a hidden class="anchor" aria-hidden="true" href="#protocols">#</a></h3>
+<p>several protocols have been created to prevent the email spoofing techniques, the <strong>SPF,DKIM, and DMARC</strong> can be used to determined whether the sender&rsquo;s address is real or fake. some programs can check emails automatically. However, the use of these protocols is not mandatory or can cause problems in some cases.</p>
+<ul>
+<li>Sender Policy Framework (<strong>SPF</strong>)</li>
+<li>DomainKey Identified Email (<strong>DKIM</strong>)</li>
+</ul>
+<h3 id="tool">Tool<a hidden class="anchor" aria-hidden="true" href="#tool">#</a></h3>
+<ul>
+<li><strong>MXtoolbox</strong> : can be use to obtained <strong>SPF,DKIM,DMRAC,MX records</strong>, you just need to visit <a href="https://mxtoolbox.com/SuperTool.aspx">https://mxtoolbox.com/SuperTool.aspx</a> and it will like this:
+<img alt="Mxtoolbox picture" loading="lazy" src="/posts/blue-team/email-phish/mxtools.png"></li>
+<li><strong>WHOIS records</strong> : can be used to check whether the SMTP IP address of the company is legit or not, this is for big institution who have their own mail server and SMTP address.</li>
+</ul>
+<p><strong>Worth Noticing</strong> : Althought some hackers doesn&rsquo;t use spoofing technique, they might hack corporate/personal email address to taraget the main individual in the company. such as <strong>admin</strong></p>
+<h3 id="email-parameters">Email Parameters<a hidden class="anchor" aria-hidden="true" href="#email-parameters">#</a></h3>
+<p>Many Parameters are needed to analyze phishing attack. The following parameters can give us an idea of the size of the attack and the target audience if we perform a search on the mail gateway</p>
+<ul>
+<li><strong>Sender address</strong>: <a href="mailto:info@gmail.com">info@gmail.com</a></li>
+<li><strong>SMTP IP address</strong>: 192.111.0.12</li>
+<li><strong>domain base</strong>: @gmail.com</li>
+<li><strong>Subject</strong>: sender address and SMTP address might constantly changing</li>
+</ul>
+<p><strong>Note</strong> in addition to the email numbers, it is necessary to know the recipient addresses and time information in the search results. if the same email are forwarded to the same users, their email address might have somehow be leaked and shared on site such as the pasteBin.</p>
+<p>Attacker can find email using tools like The Harvester in kali linux, posting email address on websites could provide a potential attack vector for attackers, so it is recommended that such information is not explicitly shared.</p>
+<p>if the email are sent out of office hours, the attacker might be from another time zone. By gathering this sort of informations, you can begin to figure out the nature of the attack.</p>
+<h2 id="headers">Headers<a hidden class="anchor" aria-hidden="true" href="#headers">#</a></h2>
+<p>section of emails containing <strong>sender,recipient,date</strong> as well as <strong>return-path</strong> and <strong>reply-to</strong> and <strong>Recieved</strong></p>
+<h3 id="what-does-email-headers-do">what does email Headers do?<a hidden class="anchor" aria-hidden="true" href="#what-does-email-headers-do">#</a></h3>
+<p>Allows you to identify sender and recipient
+on gmail usually <strong>from</strong> containing sender email address and <strong>to</strong> containing the target email address.</p>
+<h3 id="spam-blocker">Spam Blocker<a hidden class="anchor" aria-hidden="true" href="#spam-blocker">#</a></h3>
+<p>It is possible to detect spam emails using header analysis and various other methods. This prevents user from receiving SPAM emails</p>
+<h3 id="allows-you-to-tracks-and-email-routes">Allows you to tracks and email routes<a hidden class="anchor" aria-hidden="true" href="#allows-you-to-tracks-and-email-routes">#</a></h3>
+<p>it is important to track the route of an email address to see if it came from the correct address. If we see a lookalike legitimate address such as <a href="mailto:info@company.io">info@company.io</a> it cannot be sure if it came from the domain of company.io or from the fake server that imitates the same name. We can use the header information to answer the question.</p>
+<h3 id="important-fields-of-email-headers">Important Fields of Email Headers<a hidden class="anchor" aria-hidden="true" href="#important-fields-of-email-headers">#</a></h3>
+<ul>
+<li><strong>From</strong>: The Sender</li>
+<li><strong>To</strong> : The Target</li>
+<li><strong>Date</strong> : The timestamp showing when the email was sent.
+so if an email was sent on 16 November 2021 14:57:32 it will arrive
+16 November 2021 16:57:32</li>
+<li><strong>Subject</strong> : The title or the topic of the email</li>
+<li><strong>Return-Path</strong> : Known as Reply-to, when you reply to an email, the reply is   sent to the address specified in the Return-Field</li>
+<li><strong>Domain Key and DKIM</strong> : Domain Key and DomaineKey Identified Email (DKIM) are email signatures that help email service providers identify and authenticate your emails, similar to SPF signatures.</li>
+<li><strong>Message-ID</strong> : Message-ID is a unique combination of letters and numbers that identifies each emails. One email for one Message-ID.</li>
+<li><strong>MIME-Version</strong> : Multipurpose Internet Mail Extension (MIME) is an internet coding standard, it convert any email attachment such as image,videos into text so that it can be sent as an email via SMTP (Simple Mail Transfer Protocol),</li>
+<li><strong>Recieved</strong> : The Received Sections Lists each email server that an email has passed through before arriving at the recipient&rsquo;s inbox. It&rsquo;s listed in reverse chronological order, the email server at the top is the last servers an email passed through, while the bottom is where the email originated</li>
+<li><strong>X-Spam Status</strong> : X-Spam status shows you the spam score of an email message. First, it highlight if a message is a spam, it then shows the score of the email and the spam treshold for the email.
+An email can either meet or exceed an Inbox&rsquo;s spam treshold, if it&rsquo;s too spammy and exceed the spam treshold, it&rsquo;s automatically classified as a spam and sent to the spam folders.</li>
+</ul>
+<h3 id="how-to-acess-email-header">How to acess Email Header<a hidden class="anchor" aria-hidden="true" href="#how-to-acess-email-header">#</a></h3>
+<p>Viewing Email Address varies across different OS, but the most common thing is to use your OS built in email app such as Outlook on windows and Mail on MacOs.</p>
+<p>If you use Gmail on website</p>
+<ol>
+<li><strong>Open the suspected Email</strong></li>
+<li>*<strong>Click on the 3 dots on the right corner</strong></li>
+<li>*<strong>Download the email to your desktop</strong></li>
+<li><strong>Open the email in your local email app</strong></li>
+</ol>
+<ul>
+<li><strong>MacOS</strong></li>
+</ul>
+<ol start="5">
+<li><strong>On MacOs Mail go to view on the top MacOs</strong></li>
+<li><strong>go to message</strong></li>
+<li><strong>click on All Headers</strong></li>
+</ol>
+<ul>
+<li><strong>Windows</strong></li>
+</ul>
+<ol start="6">
+<li><strong>on Outlook File &ndash;&gt; Info &ndash;&gt; Properties &ndash;&gt; Internet Headers</strong></li>
+</ol>
+<ul>
+<li><strong>Linux/kali/MacOs Terminal</strong> (fast way)</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -iE <span style="color:#e6db74">&#34;^(From:|Return-Path:|Reply-To:|Received:|Authentication-Results:|X-Originating-IP:)&#34;</span> suspicious.eml
+</span></span></code></pre></div><ul>
+<li><strong>Other online tools</strong> (fast way)</li>
+</ul>
+<ol>
+<li><strong>MxToolbox Email Headers analyzer or Google Admin Toolbox MessageHeader</strong>
+we can use Mxtoolbox.com to analyze if the mail server is legitimate relative to the domain used by the sender
+for example if &ldquo;gmail.com&rdquo; uses only &ldquo;Google.llc&rdquo; mail server on mxtoolbox while you see a private sketchy address
+like &ldquo;101.99.94.1&rdquo; then that email is malicious.</li>
+</ol>
+<h3 id="are-from-and-return-pathreply-to-the-same">are &ldquo;from&rdquo; and &ldquo;return-path&rdquo;/&ldquo;reply-to&rdquo; the same?<a hidden class="anchor" aria-hidden="true" href="#are-from-and-return-pathreply-to-the-same">#</a></h3>
+<p>the answer is yes, they should be the same otherwise it could be malicious depending on the email sent.
+we can know that if the email attaches some sketchy link or file, or asking for money, it is most likely malicious.</p>
+<h2 id="static-analysis-technique">Static Analysis technique<a hidden class="anchor" aria-hidden="true" href="#static-analysis-technique">#</a></h2>
+<p>Static analysis in email phishing is the process of inspecting a suspicious email, its headers, embedded links, and attachments without opening links in a normal browser or executing any attached files. there are multiple ways to do static analysis but the most commons techniques are:</p>
+<h3 id="1-html-link-trick">1. HTML link trick<a hidden class="anchor" aria-hidden="true" href="#1-html-link-trick">#</a></h3>
+<p>Attackers can use html to hide malicious emails</p>
+<p><img alt="sourced letsdefend.io html trick example image" loading="lazy" src="/posts/blue-team/email-phish/classic-static.png"></p>
+<p>as you can see from the image above we can see that when we hover to the link, it reveals different link.</p>
+<h3 id="2-virus-total-scan">2. Virus-Total scan<a hidden class="anchor" aria-hidden="true" href="#2-virus-total-scan">#</a></h3>
+<p>if we search for URL in virus total and found out that the web address is safe, we have to look at the date when it is last analyze.</p>
+<p><img alt="sourced letsdefend.io virus total scan image" loading="lazy" src="/posts/blue-team/email-phish/virustotal.png"></p>
+<p>as seen in the image above,the red arrows showed that the date last analysis was 9 month ago, so we always have to check and do an analysis again by clicking on the blue arrowed button, attacker might check virus total for when the web address is still clean to prepare and turn it into a malicious web address to lure the victim.</p>
+<h3 id="3-cisco-talos-intelligence">3. Cisco Talos Intelligence<a hidden class="anchor" aria-hidden="true" href="#3-cisco-talos-intelligence">#</a></h3>
+<p><strong>Cisco talos Intelligence</strong> has search section where we can learn the IP address reputation. By looking at the SMTP address of the email in talos, we can see the reputation of the IP address and see if it is not blacklisted, or poor in score, if one of those condition met, we can assume that the server used by the attacker is either malicious or compromised.</p>
+<p><img alt="sourced letsdefend.io cisco talos intelligence image" loading="lazy" src="/posts/blue-team/email-phish/cisco-talos.png"></p>
+<p>Similarly, you can check SMTP server on VirusTotal or AbusedIPDB to find out if IP address has been involved in malicious activities in the past.</p>
+<h2 id="dynamic-analysis">Dynamic Analysis<a hidden class="anchor" aria-hidden="true" href="#dynamic-analysis">#</a></h2>
+<p>Dynamic Analysis is checking malicious link or files by running them inside a sandbox environments machine and the changes inside that machine need to be examined to see if they are harmful or not. because running them inside a personal computer can be disastrous.</p>
+<h3 id="1-for-safe-checking">1. for safe checking<a hidden class="anchor" aria-hidden="true" href="#1-for-safe-checking">#</a></h3>
+<p>you can use online browser such as browserling to quickly check the web addresses in the email. This will prevent zero-day attack if the link attach to the email contain malicious file. But the downside is you will not know what the malware do if the malicious file is downloaded from browserling, then you will not be able to run it. And we need to know what the malware does in order to understand them for the need of thorough dynamic analysis.</p>
+<h3 id="2-the-importance-of-changing-email-addresses-when-visiting-a-site">2. the importance of changing email addresses when visiting a site<a hidden class="anchor" aria-hidden="true" href="#2-the-importance-of-changing-email-addresses-when-visiting-a-site">#</a></h3>
+<p><img alt="sourced letsdefend.io email checking image" loading="lazy" src="/posts/blue-team/email-phish/classic-static.png"></p>
+<p>when visiting a link from email, you should check if there is any important information in the URL. for example if the website contains user email address, and the attacker knows that those email are valid, they then will use those email address to do more sophisticated social engineering in the later attacks, therefore is important to change information such as your email address before visiting link from your email.</p>
+<h3 id="3-sandbox-envrionments">3. Sandbox envrionments<a hidden class="anchor" aria-hidden="true" href="#3-sandbox-envrionments">#</a></h3>
+<p>There are a lot of sandbox environments out there, but the most commonly used are:</p>
+<ul>
+<li>VMRay</li>
+<li>JoeSandbox</li>
+<li>AnyRun</li>
+<li>Hybrid Analysis(Falcon Sandbox)</li>
+</ul>
+<p>Malware can wait a certain amount of time to make detection more difficult. You have to wait for the malware to take action before you decide the file being scan is malicious or not. Also the Attacker don&rsquo;t need link or files to send malicious, the attacker can use image to hide malware to avoid detection by analysis tools.</p>
+<h2 id="additionals-techniques">Additionals Techniques<a hidden class="anchor" aria-hidden="true" href="#additionals-techniques">#</a></h2>
+<p>In addition to the phishing attack techniques above, Attacker could use normal legitimate website
+some of these includes:</p>
+<h3 id="using-services-that-offer-cloud-storage-services-such-as-google-or-microsoft"><strong>Using services that offer cloud storage services such as google or microsoft</strong><a hidden class="anchor" aria-hidden="true" href="#using-services-that-offer-cloud-storage-services-such-as-google-or-microsoft">#</a></h3>
+<ul>
+<li>The attacker attempts to trick the users into clicking on google/microsoft drive links that appear to be harmless
+to trick the user into downloading malicious files.</li>
+</ul>
+<h3 id="using-services-that-allows-the-creation-of-free-subdomains-such-as-microsoftwordpresswixblogspot"><strong>Using services that allows the creation of free subdomains, such as Microsoft,WordPress,Wix,Blogspot</strong><a hidden class="anchor" aria-hidden="true" href="#using-services-that-allows-the-creation-of-free-subdomains-such-as-microsoftwordpresswixblogspot">#</a></h3>
+<ul>
+<li>Attackers try to deceive security products and analysts by creating free subdomain from these services. Since whois information cannot be searched using subdomain,, analyst can be tricks into believing that these addresses have been taken in the past and belongs to institution such as Microsoft,WordPress, and others.</li>
+</ul>
+<h3 id="from-applications"><strong>From Applications</strong><a hidden class="anchor" aria-hidden="true" href="#from-applications">#</a></h3>
+<ul>
+<li>Various services allows free-form creation, and attackers benefits from this, rather than creating a phishing site themselves. As the domain is usually harmless, it can be forwarded to the user without triggering anti-virus Software. Google form is an example of such a service. As the whois information shows that the domain is Google, the attackers can misslead analysts</li>
+</ul>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/email/">Email</a></li>
+      <li><a href="http://localhost:1313/tags/phishing/">Phishing</a></li>
+      <li><a href="http://localhost:1313/tags/defender/">Defender</a></li>
+    </ul>
+
+<ul class="share-buttons">
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share Guides to Determine if Email is a phishing attempt on x"
+            href="https://x.com/intent/tweet/?text=Guides%20to%20Determine%20if%20Email%20is%20a%20phishing%20attempt&amp;url=http%3a%2f%2flocalhost%3a1313%2fposts%2fblue-team%2femail-phish%2f&amp;hashtags=email%2cphishing%2cdefender">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M512 62.554 L 512 449.446 C 512 483.97 483.97 512 449.446 512 L 62.554 512 C 28.03 512 0 483.97 0 449.446 L 0 62.554 C 0 28.03 28.029 0 62.554 0 L 449.446 0 C 483.971 0 512 28.03 512 62.554 Z M 269.951 190.75 L 182.567 75.216 L 56 75.216 L 207.216 272.95 L 63.9 436.783 L 125.266 436.783 L 235.9 310.383 L 332.567 436.783 L 456 436.783 L 298.367 228.367 L 432.367 75.216 L 371.033 75.216 Z M 127.633 110 L 164.101 110 L 383.481 400.065 L 349.5 400.065 Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share Guides to Determine if Email is a phishing attempt on linkedin"
+            href="https://www.linkedin.com/shareArticle?mini=true&amp;url=http%3a%2f%2flocalhost%3a1313%2fposts%2fblue-team%2femail-phish%2f&amp;title=Guides%20to%20Determine%20if%20Email%20is%20a%20phishing%20attempt&amp;summary=Guides%20to%20Determine%20if%20Email%20is%20a%20phishing%20attempt&amp;source=http%3a%2f%2flocalhost%3a1313%2fposts%2fblue-team%2femail-phish%2f">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-288.985,423.278l0,-225.717l-75.04,0l0,225.717l75.04,0Zm270.539,0l0,-129.439c0,-69.333 -37.018,-101.586 -86.381,-101.586c-39.804,0 -57.634,21.891 -67.617,37.266l0,-31.958l-75.021,0c0.995,21.181 0,225.717 0,225.717l75.02,0l0,-126.056c0,-6.748 0.486,-13.492 2.474,-18.315c5.414,-13.475 17.767,-27.434 38.494,-27.434c27.135,0 38.007,20.707 38.007,51.037l0,120.768l75.024,0Zm-307.552,-334.556c-25.674,0 -42.448,16.879 -42.448,39.002c0,21.658 16.264,39.002 41.455,39.002l0.484,0c26.165,0 42.452,-17.344 42.452,-39.002c-0.485,-22.092 -16.241,-38.954 -41.943,-39.002Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share Guides to Determine if Email is a phishing attempt on reddit"
+            href="https://reddit.com/submit?url=http%3a%2f%2flocalhost%3a1313%2fposts%2fblue-team%2femail-phish%2f&title=Guides%20to%20Determine%20if%20Email%20is%20a%20phishing%20attempt">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-3.446,265.638c0,-22.964 -18.616,-41.58 -41.58,-41.58c-11.211,0 -21.361,4.457 -28.841,11.666c-28.424,-20.508 -67.586,-33.757 -111.204,-35.278l18.941,-89.121l61.884,13.157c0.756,15.734 13.642,28.29 29.56,28.29c16.407,0 29.706,-13.299 29.706,-29.701c0,-16.403 -13.299,-29.702 -29.706,-29.702c-11.666,0 -21.657,6.792 -26.515,16.578l-69.105,-14.69c-1.922,-0.418 -3.939,-0.042 -5.585,1.036c-1.658,1.073 -2.811,2.761 -3.224,4.686l-21.152,99.438c-44.258,1.228 -84.046,14.494 -112.837,35.232c-7.468,-7.164 -17.589,-11.591 -28.757,-11.591c-22.965,0 -41.585,18.616 -41.585,41.58c0,16.896 10.095,31.41 24.568,37.918c-0.639,4.135 -0.99,8.328 -0.99,12.576c0,63.977 74.469,115.836 166.33,115.836c91.861,0 166.334,-51.859 166.334,-115.836c0,-4.218 -0.347,-8.387 -0.977,-12.493c14.564,-6.47 24.735,-21.034 24.735,-38.001Zm-119.474,108.193c-20.27,20.241 -59.115,21.816 -70.534,21.816c-11.428,0 -50.277,-1.575 -70.522,-21.82c-3.007,-3.008 -3.007,-7.882 0,-10.889c3.003,-2.999 7.882,-3.003 10.885,0c12.777,12.781 40.11,17.317 59.637,17.317c19.522,0 46.86,-4.536 59.657,-17.321c3.016,-2.999 7.886,-2.995 10.885,0.008c3.008,3.011 3.003,7.882 -0.008,10.889Zm-5.23,-48.781c-16.373,0 -29.701,-13.324 -29.701,-29.698c0,-16.381 13.328,-29.714 29.701,-29.714c16.378,0 29.706,13.333 29.706,29.714c0,16.374 -13.328,29.698 -29.706,29.698Zm-160.386,-29.702c0,-16.381 13.328,-29.71 29.714,-29.71c16.369,0 29.689,13.329 29.689,29.71c0,16.373 -13.32,29.693 -29.689,29.693c-16.386,0 -29.714,-13.32 -29.714,-29.693Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share Guides to Determine if Email is a phishing attempt on facebook"
+            href="https://facebook.com/sharer/sharer.php?u=http%3a%2f%2flocalhost%3a1313%2fposts%2fblue-team%2femail-phish%2f">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-106.468,0l0,-192.915l66.6,0l12.672,-82.621l-79.272,0l0,-53.617c0,-22.603 11.073,-44.636 46.58,-44.636l36.042,0l0,-70.34c0,0 -32.71,-5.582 -63.982,-5.582c-65.288,0 -107.96,39.569 -107.96,111.204l0,62.971l-72.573,0l0,82.621l72.573,0l0,192.915l-191.104,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share Guides to Determine if Email is a phishing attempt on whatsapp"
+            href="https://api.whatsapp.com/send?text=Guides%20to%20Determine%20if%20Email%20is%20a%20phishing%20attempt%20-%20http%3a%2f%2flocalhost%3a1313%2fposts%2fblue-team%2femail-phish%2f">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-58.673,127.703c-33.842,-33.881 -78.847,-52.548 -126.798,-52.568c-98.799,0 -179.21,80.405 -179.249,179.234c-0.013,31.593 8.241,62.428 23.927,89.612l-25.429,92.884l95.021,-24.925c26.181,14.28 55.659,21.807 85.658,21.816l0.074,0c98.789,0 179.206,-80.413 179.247,-179.243c0.018,-47.895 -18.61,-92.93 -52.451,-126.81Zm-126.797,275.782l-0.06,0c-26.734,-0.01 -52.954,-7.193 -75.828,-20.767l-5.441,-3.229l-56.386,14.792l15.05,-54.977l-3.542,-5.637c-14.913,-23.72 -22.791,-51.136 -22.779,-79.287c0.033,-82.142 66.867,-148.971 149.046,-148.971c39.793,0.014 77.199,15.531 105.329,43.692c28.128,28.16 43.609,65.592 43.594,105.4c-0.034,82.149 -66.866,148.983 -148.983,148.984Zm81.721,-111.581c-4.479,-2.242 -26.499,-13.075 -30.604,-14.571c-4.105,-1.495 -7.091,-2.241 -10.077,2.241c-2.986,4.483 -11.569,14.572 -14.182,17.562c-2.612,2.988 -5.225,3.364 -9.703,1.12c-4.479,-2.241 -18.91,-6.97 -36.017,-22.23c-13.314,-11.876 -22.304,-26.542 -24.916,-31.026c-2.612,-4.484 -0.279,-6.908 1.963,-9.14c2.016,-2.007 4.48,-5.232 6.719,-7.847c2.24,-2.615 2.986,-4.484 4.479,-7.472c1.493,-2.99 0.747,-5.604 -0.374,-7.846c-1.119,-2.241 -10.077,-24.288 -13.809,-33.256c-3.635,-8.733 -7.327,-7.55 -10.077,-7.688c-2.609,-0.13 -5.598,-0.158 -8.583,-0.158c-2.986,0 -7.839,1.121 -11.944,5.604c-4.105,4.484 -15.675,15.32 -15.675,37.364c0,22.046 16.048,43.342 18.287,46.332c2.24,2.99 31.582,48.227 76.511,67.627c10.685,4.615 19.028,7.371 25.533,9.434c10.728,3.41 20.492,2.929 28.209,1.775c8.605,-1.285 26.499,-10.833 30.231,-21.295c3.732,-10.464 3.732,-19.431 2.612,-21.298c-1.119,-1.869 -4.105,-2.99 -8.583,-5.232Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share Guides to Determine if Email is a phishing attempt on telegram"
+            href="https://telegram.me/share/url?text=Guides%20to%20Determine%20if%20Email%20is%20a%20phishing%20attempt&amp;url=http%3a%2f%2flocalhost%3a1313%2fposts%2fblue-team%2femail-phish%2f">
+            <svg version="1.1" xml:space="preserve" viewBox="2 2 28 28" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M26.49,29.86H5.5a3.37,3.37,0,0,1-2.47-1,3.35,3.35,0,0,1-1-2.47V5.48A3.36,3.36,0,0,1,3,3,3.37,3.37,0,0,1,5.5,2h21A3.38,3.38,0,0,1,29,3a3.36,3.36,0,0,1,1,2.46V26.37a3.35,3.35,0,0,1-1,2.47A3.38,3.38,0,0,1,26.49,29.86Zm-5.38-6.71a.79.79,0,0,0,.85-.66L24.73,9.24a.55.55,0,0,0-.18-.46.62.62,0,0,0-.41-.17q-.08,0-16.53,6.11a.59.59,0,0,0-.41.59.57.57,0,0,0,.43.52l4,1.24,1.61,4.83a.62.62,0,0,0,.63.43.56.56,0,0,0,.4-.17L16.54,20l4.09,3A.9.9,0,0,0,21.11,23.15ZM13.8,20.71l-1.21-4q8.72-5.55,8.78-5.55c.15,0,.23,0,.23.16a.18.18,0,0,1,0,.06s-2.51,2.3-7.52,6.8Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share Guides to Determine if Email is a phishing attempt on ycombinator"
+            href="https://news.ycombinator.com/submitlink?t=Guides%20to%20Determine%20if%20Email%20is%20a%20phishing%20attempt&u=http%3a%2f%2flocalhost%3a1313%2fposts%2fblue-team%2femail-phish%2f">
+            <svg version="1.1" xml:space="preserve" width="30px" height="30px" viewBox="0 0 512 512" fill="currentColor"
+                xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape">
+                <path
+                    d="M449.446 0C483.971 0 512 28.03 512 62.554L512 449.446C512 483.97 483.97 512 449.446 512L62.554 512C28.03 512 0 483.97 0 449.446L0 62.554C0 28.03 28.029 0 62.554 0L449.446 0ZM183.8767 87.9921H121.8427L230.6673 292.4508V424.0079H281.3328V292.4508L390.1575 87.9921H328.1233L256 238.2489z" />
+            </svg>
+        </a>
+    </li>
+</ul>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">Ficode&#39;s Blog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    window.onscroll = function () {
+        const scrollThreshold = window.innerHeight;
+        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+            toplink.classList.remove("hidden");
+        } else {
+            toplink.classList.add("hidden");
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

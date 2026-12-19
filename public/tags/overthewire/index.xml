@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Overthewire on Ficode&#39;s Blog</title>
+    <link>http://localhost:1313/tags/overthewire/</link>
+    <description>Recent content in Overthewire on Ficode&#39;s Blog</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 11 May 2026 21:56:21 +0700</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/overthewire/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bandit level 0-1</title>
+      <link>http://localhost:1313/posts/overthewire/bandit/bandit_0_to_1/</link>
+      <pubDate>Mon, 11 May 2026 21:56:21 +0700</pubDate>
+      <guid>http://localhost:1313/posts/overthewire/bandit/bandit_0_to_1/</guid>
+      <description>how to solve bandit level 0-1</description>
+    </item>
+  </channel>
+</rss>
