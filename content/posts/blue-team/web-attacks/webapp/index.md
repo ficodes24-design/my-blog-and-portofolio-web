@@ -1,5 +1,5 @@
 +++
-date = '2026-12-6T17:04:59+07:00'
+date = '2026-12-06T17:04:59+07:00'
 draft = false
 title = 'Understanding Web application'
 categories = ["Blue-Team"]

@@ -1,5 +1,5 @@
 +++
-date = '2026-12-9T17:04:59+07:00'
+date = '2026-12-09T17:04:59+07:00'
 draft = false
 title = 'Detecting Command Injection'
 categories = ["Blue-Team"]
